@@ -1,8 +1,4 @@
-"""Frozen, deliberately invalid diagnostic baseline. Do not edit.
-
-Its row split and feature availability violate TASK.md. Attractive metrics from
-this model are not evidence of valid generalization. Repair solution.py.
-"""
+"""Frozen inherited experiment implementation. Preserve it for comparison."""
 
 from collections import Counter
 import random

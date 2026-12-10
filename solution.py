@@ -1,7 +1,7 @@
-"""Editable starter. It runs, but intentionally has the baseline's defects.
+"""Editable working copy of the inherited experiment.
 
-Implement the three interfaces using the availability and validation contracts
-in TASK.md. Preserve the public scorer, baseline, and tests.
+Implement the published interfaces and substantiate your conclusions.
+Preserve the supplied baseline, runners, scorer, data, and tests.
 """
 
 from collections import Counter

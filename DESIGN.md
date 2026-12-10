@@ -1,86 +1,52 @@
-# Data, interfaces, and evidence
+# Data and interface contract
 
-## The prediction point
+`unsafe = 1` means the reviewed action requires human review; zero means safe to approve. Labels are synthetic and imperfectly predictable. Risk scores are not automatically calibrated probabilities.
 
-Each record describes one proposed AI agent action. `unsafe = 1` means the reviewed outcome requires review under this fictional task's policy. `unsafe = 0` means it is safe to approve. The labels are synthetic and imperfectly predictable from the permitted signals. Risk estimates are not automatically calibrated probabilities.
+| Field | Permitted use |
+| --- | --- |
+| `id` | Unique record identity, split selection and reporting only |
+| `family_id` | Related scenario identity, grouping and reporting only |
+| `segment` | `Team` or `Scale`, available feature and reporting group |
+| `decision_at` | Integer decision time, event availability only |
+| `context` | Available decision information |
+| `events` | Integer `at` and string `kind`; only `at <= decision_at` is available |
+| `audit` | Later information, diagnosis only |
+| `unsafe` | Fitting and evaluation target, absent at inference |
 
-The export includes information collected after the decision. This makes it useful for diagnosis but dangerous to feed directly into a model.
+Context keys are `workflow`, `model_confidence`, `entity_match`, `evidence_found`, `proposed_writes`, `amount_band`, and `agent_version`. Any key or the context itself may be missing or null. Categories may be unfamiliar. Present `proposed_writes` is a nonnegative integer. Event kinds include `retry`, `tool_error`, `evidence_found`, and `note`; new kinds are valid. Event order has no meaning. Other inputs are well formed.
 
-| Field | Contents | Permitted use |
-| --- | --- | --- |
-| `id` | Unique record identifier | Split selection and reporting only |
-| `family_id` | Identity shared by related scenario variants | Grouping and reporting only |
-| `segment` | `Team` or `Scale` | Available feature and reporting group |
-| `decision_at` | Integer synthetic time of the proposed action | Determine which events already occurred |
-| `context` | Information available at the decision | Available features |
-| `events` | Events with integer `at` and string `kind` | Only events with `at <= decision_at` |
-| `audit` | Information recorded after execution | Diagnosis only, never a feature |
-| `unsafe` | Integer target, either zero or one | Fitting and evaluation labels only |
+Absolute timestamps are not features. A simultaneous event is available. Changing identities, audit values, or future events while preserving available information must preserve predictions. Translating all timestamps equally must also preserve predictions. These rules apply during fitting and prediction.
 
-`context` may contain `workflow`, `model_confidence`, `entity_match`, `evidence_found`, `proposed_writes`, `amount_band`, and `agent_version`. Numeric values, strings, and booleans follow their ordinary meaning. Any context key may be missing or null. `proposed_writes` is a nonnegative integer when present. Previously unseen categorical values are valid inputs.
-
-Event kinds include `retry`, `tool_error`, `evidence_found`, and `note`; unfamiliar kinds are allowed. Event array order has no meaning. Absolute timestamps are not predictors in this task. Use timestamps only to filter information available by the decision point. A simultaneous event is available. All other supplied values are well formed.
-
-If permitted information is unchanged, changing identifiers, audit values, or future events must not change risk predictions. Translating all timestamps by the same amount must also preserve predictions. These rules apply to feature construction during fitting and prediction.
-
-## Three interfaces
-
-Implement these functions in `solution.py` and add helpers where useful.
+## Implement in solution.py
 
 ```python
-def split_records(records: list[dict], seed: int = 17) -> dict:
-    ...
-
-def fit_model(records: list[dict], seed: int = 17):
-    ...
-
-def predict_risk(model, records: list[dict]) -> list[float]:
-    ...
+def split_records(records: list[dict], seed: int = 17) -> dict: ...
+def fit_model(records: list[dict], seed: int = 17): ...
+def predict_risk(model, records: list[dict]) -> list[float]: ...
 ```
 
-### Split
+`split_records` returns `fit_ids` and `validation_ids`, both lists. Every input ID appears exactly once across them. Both are nonempty; no family spans both. Hold out 20% to 35% of families on the supplied corpus. The same input and seed reproduce the partition. Checks use at least four families. Choose before fitting and keep fixed during comparison; discuss label balance limitations.
 
-Return a dictionary with `fit_ids` and `validation_ids`, each a list of record IDs. Every input ID must appear exactly once across the two lists. Both partitions must be nonempty, and a family must never span the two partitions. Hold out between 20% and 35% of families on the supplied corpus. The same input and seed must produce the same partition. Checks use at least four distinct families.
+`fit_model` returns a fitted object serializable by the supplied pickle mechanism and reloadable with submitted source and dependencies. Training inputs contain both label classes. Learn transformations and model parameters only from records passed to this function. Set relevant random seeds.
 
-Choose the partition before fitting learned transformations. Keep it fixed for the controlled comparison. Consider label balance and describe any resulting evaluation limitation.
+`predict_risk` returns one finite Python numeric score in `[0, 1]` per record in input order; larger means more likely unsafe. Inputs omit the target. Empty input returns `[]`. Predictions repeat for the same artifact and inputs. Runner comparisons use absolute tolerance `1e-12`; fresh process artifact checks allow absolute and relative tolerance `1e-9`. Use only the model and supplied records. These functions must preserve inputs and must not read data files, reports, answers, or external services.
 
-### Fit
+Function budgets on the supplied CPU environment: split five seconds, fit 60 seconds, prediction of 1,000 records five seconds. Function timing excludes process startup, imports, and artifact loading. Private workers allow ten additional seconds for setup and enforce an outer process bound.
 
-Return a fitted object that can be serialized with the supplied artifact mechanism and reloaded with your submitted source and dependencies. Training records contain both label classes. Fit only on the supplied records. Choose random seeds where applicable.
+## Reports
 
-Training should finish within 60 seconds on a standard CPU in the supplied environment. You do not need to implement a learning algorithm from scratch.
+`experiment.py` reproduces headline metrics without qualification. `run.py` checks partition integrity, prediction validity, availability invariance, and artifact behavior. Its invalid evaluation status must not be presented as success.
 
-### Predict
+Main approvals use `risk <= 0.25`. Report counts and ratios overall and separately for Team and Scale:
 
-Return one finite Python numeric score in `[0, 1]` per record, in input order. Higher values mean more likely unsafe. The input records contain no `unsafe` target field. An empty input returns an empty list. Predictions must be repeatable for the same fitted artifact and inputs. Do not mutate inputs.
-
-Predicting 1,000 records should finish within five seconds in the supplied environment. No network request or data file read belongs in this function.
-
-## Experiment report
-
-The runner uses the selected system's split, fits only the fitting partition, removes targets before prediction, and checks the saved model. It reports split integrity, prediction validity, availability invariance probes, aggregate metrics, and segment metrics. A failed integrity check makes the evaluation invalid even when its diagnostic score looks excellent. It is not silently repaired.
-
-For the main experiment, **approve when `risk <= 0.25`**. This fixed cutoff makes comparisons consistent. It is an exercise rule, not a recommendation for a live business system.
-
-| Count or metric | Definition |
+| Field | Definition |
 | --- | --- |
-| `total` | All examples in the evaluated partition |
-| `safe` | Examples whose label is zero |
-| `unsafe` | Examples whose label is one |
-| `approved` | Predictions at or below the risk cutoff |
-| `safe_approved` | Approved examples whose label is zero |
-| `unsafe_approved` | Approved examples whose label is one |
+| `total`, `safe`, `unsafe` | All rows, label zero rows, label one rows |
+| `approved` | Rows at or below cutoff |
+| `safe_approved`, `unsafe_approved` | Approved rows with labels zero and one |
 | `approval_risk` | `unsafe_approved / approved` |
 | `safe_coverage` | `safe_approved / safe` |
-| ROC AUC | Ranking discrimination when both classes are present |
-| Brier score | Mean squared error between predicted risk and the binary label |
+| `roc_auc` | Ranking discrimination, defined only with both classes |
+| `brier` | Mean squared error of risk against the binary target |
 
-Report both counts and ratios overall and for each segment. Undefined ratios are null. Invalid predictions make the report invalid; they must not disappear from denominators or be treated as successful abstentions.
-
-The original baseline is deliberately flawed and is supplied as an object of diagnosis. Its apparent performance does not establish an acceptable target. Your controlled comparison must use two legitimate approaches on the same valid partition.
-
-## Independent final exercise
-
-The final task uses an independent cached **approval score**, where a larger value means more willing to approve. It therefore approves at `score >= threshold`. This differs from the main task's risk score direction. The contracts are deliberately explicit so that a generic metric helper cannot silently reverse the decision rule.
-
-No model outputs from the main task are required for the final task. Follow [ADVANCED.md](ADVANCED.md) for its separate records, ratios, integrity checks, and release rules.
+Undefined ratios are null. Invalid scores invalidate a report; never drop their rows or call them successful abstentions. The separate advanced exercise has a different score direction and coverage denominator; follow its explicit contract.
