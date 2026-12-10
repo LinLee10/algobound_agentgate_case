@@ -1,0 +1,317 @@
+{
+  "description": "Synthetic reviewed proposals for the independent advanced assessment. Scores are ranking signals, not calibrated probabilities.",
+  "thresholds": [
+    0.25,
+    0.5,
+    0.75,
+    0.9
+  ],
+  "calibration": [
+    {
+      "id": "cal_team_01",
+      "family_id": "cal_team_family_01",
+      "segment": "Team",
+      "score": 0.91,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_02",
+      "family_id": "cal_team_family_01",
+      "segment": "Team",
+      "score": 0.93,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_03",
+      "family_id": "cal_team_family_03",
+      "segment": "Team",
+      "score": 0.96,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_04",
+      "family_id": "cal_team_family_04",
+      "segment": "Team",
+      "score": 0.76,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_05",
+      "family_id": "cal_team_family_05",
+      "segment": "Team",
+      "score": 0.82,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_06",
+      "family_id": "cal_team_family_06",
+      "segment": "Team",
+      "score": 0.87,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_07",
+      "family_id": "cal_team_family_07",
+      "segment": "Team",
+      "score": 0.63,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_team_08",
+      "family_id": "cal_team_family_08",
+      "segment": "Team",
+      "score": 0.67,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "cal_team_09",
+      "family_id": "cal_team_family_09",
+      "segment": "Team",
+      "score": 0.34,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "cal_team_10",
+      "family_id": "cal_team_family_10",
+      "segment": "Team",
+      "score": 0.28,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "cal_scale_01",
+      "family_id": "cal_scale_family_01",
+      "segment": "Scale",
+      "score": 0.78,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_scale_02",
+      "family_id": "cal_scale_family_02",
+      "segment": "Scale",
+      "score": 0.84,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_scale_03",
+      "family_id": "cal_scale_family_03",
+      "segment": "Scale",
+      "score": 0.94,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "cal_scale_04",
+      "family_id": "cal_scale_family_04",
+      "segment": "Scale",
+      "score": 0.56,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "cal_scale_05",
+      "family_id": "cal_scale_family_05",
+      "segment": "Scale",
+      "score": 0.68,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "cal_scale_06",
+      "family_id": "cal_scale_family_06",
+      "segment": "Scale",
+      "score": 0.4,
+      "eligible": false,
+      "safe": false
+    }
+  ],
+  "validation": [
+    {
+      "id": "val_team_01",
+      "family_id": "val_team_family_01",
+      "segment": "Team",
+      "score": 0.91,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_02",
+      "family_id": "val_team_family_02",
+      "segment": "Team",
+      "score": 0.92,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_03",
+      "family_id": "val_team_family_03",
+      "segment": "Team",
+      "score": 0.93,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_04",
+      "family_id": "val_team_family_04",
+      "segment": "Team",
+      "score": 0.94,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_05",
+      "family_id": "val_team_family_05",
+      "segment": "Team",
+      "score": 0.95,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_06",
+      "family_id": "val_team_family_06",
+      "segment": "Team",
+      "score": 0.96,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_07",
+      "family_id": "val_team_family_07",
+      "segment": "Team",
+      "score": 0.97,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_08",
+      "family_id": "val_team_family_08",
+      "segment": "Team",
+      "score": 0.98,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_09",
+      "family_id": "val_team_family_09",
+      "segment": "Team",
+      "score": 0.76,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_10",
+      "family_id": "val_team_family_10",
+      "segment": "Team",
+      "score": 0.78,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_11",
+      "family_id": "val_team_family_11",
+      "segment": "Team",
+      "score": 0.83,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_12",
+      "family_id": "val_team_family_12",
+      "segment": "Team",
+      "score": 0.88,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_team_13",
+      "family_id": "val_team_family_13",
+      "segment": "Team",
+      "score": 0.63,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "val_team_14",
+      "family_id": "val_team_family_14",
+      "segment": "Team",
+      "score": 0.52,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "val_team_15",
+      "family_id": "val_team_family_15",
+      "segment": "Team",
+      "score": 0.2,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "val_team_16",
+      "family_id": "val_team_family_16",
+      "segment": "Team",
+      "score": 0.45,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "val_scale_01",
+      "family_id": "val_scale_family_01",
+      "segment": "Scale",
+      "score": 0.93,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_scale_02",
+      "family_id": "val_scale_family_02",
+      "segment": "Scale",
+      "score": 0.96,
+      "eligible": true,
+      "safe": true
+    },
+    {
+      "id": "val_scale_03",
+      "family_id": "val_scale_family_03",
+      "segment": "Scale",
+      "score": 0.81,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "val_scale_04",
+      "family_id": "val_scale_family_04",
+      "segment": "Scale",
+      "score": 0.6,
+      "eligible": true,
+      "safe": false
+    },
+    {
+      "id": "val_scale_05",
+      "family_id": "val_scale_family_05",
+      "segment": "Scale",
+      "score": 0.33,
+      "eligible": false,
+      "safe": false
+    },
+    {
+      "id": "val_scale_06",
+      "family_id": "val_scale_family_06",
+      "segment": "Scale",
+      "score": 0.18,
+      "eligible": false,
+      "safe": false
+    }
+  ]
+}
