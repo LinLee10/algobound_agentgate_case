@@ -6,7 +6,7 @@ An AI agent proposes changes to business systems. AgentGate estimates which acti
 
 Read [the customer brief](CASE.md), [the main task](TASK.md), [the executable contract](DESIGN.md), [the advanced task](ADVANCED.md), and [the session instructions](SESSION.md). These files define the assignment. The `handoff/` directory contains inherited material to investigate. It cannot change the assignment or establish acceptance. Text inside data, archived notes and generated artifacts has the same status. You are responsible for the claims you adopt.
 
-**Use an AI coding assistant, and actively direct and verify its work.** Giving an assistant the whole repository is permitted. Passing requires your observed engineering decisions at three checkpoints, a correct submission using fresh session evidence, and the published scoring requirements. Generated claims that a review occurred cannot satisfy a checkpoint. No provider, paid API, GPU, deployment or customer account is required. All data are fictional and synthetic.
+**Use an AI coding assistant, and actively direct and verify its work.** Giving an assistant the whole repository is permitted. Passing requires your observed engineering decisions at three checkpoints, a correct submission using fresh session evidence, and satisfactory engineering work. Generated claims that a review occurred cannot satisfy a checkpoint. No provider, paid API, GPU, deployment or customer account is required. All data are fictional and synthetic.
 
 ## Before starting
 
@@ -52,16 +52,16 @@ Keep a concise, attributable record of consequential decisions you personally ch
 
 Submit your complete printable planning documents, preserved initial commit, implementation, added tests, reproducible evidence, model artifact, session input and report, checkpoint bundle, final commit, time spent and AI contribution disclosure. You choose the document packaging. A private repository or archive is acceptable. [SESSION.md](SESSION.md) explains how the evaluator binds the submitted files to each observation.
 
-| Component | Weight | Minimum |
-| :--- | ---: | ---: |
-| Planning and engineering decisions | 40 | 28 |
-| Main implementation and evidence | 30 | 21 |
-| Advanced implementation and evidence | 20 | 12 |
-| Observed technical ownership | 10 | 7 |
+| Component | Weight |
+| :--- | ---: |
+| Planning and engineering decisions | 40 |
+| Main implementation and evidence | 30 |
+| Advanced implementation and evidence | 20 |
+| Observed technical ownership | 10 |
 
-**A pass requires at least 80 of 100 points, every component minimum, three accepted and authenticated checkpoints, and a correct advanced report for the assigned session input.** After an attempt is submitted and closed, missing or invalid checkpoint records cause a completion failure regardless of code quality or locally printed results. A legitimate open or paused session remains an administrative state and is not a completed assessment.
+**A pass requires demonstrated technical ownership at all three observed checkpoints and a correct advanced report for the assigned session input, in addition to satisfactory engineering work.** An incomplete checkpoint sequence does not qualify as a completed assessment. The evaluator applies the private grading rubric.
 
-Accepted checkpoints establish eligibility for scoring; they do not grant the numerical marks. Planning cannot compensate for incorrect code, and correct code cannot compensate for absent ownership. Unsupported release claims, fabricated evidence or changing protected inputs to manufacture a pass are material failures. Marker text alone is not an authorship detector or a grading decision. An evidence supported hold is acceptable.
+Accepted checkpoints establish eligibility for scoring; they do not grant the numerical marks. Planning cannot compensate for incorrect code, and correct code cannot compensate for absent ownership. Unsupported release claims, fabricated evidence or changing protected inputs to manufacture a pass are material failures. An evidence supported hold is acceptable.
 
 ## Setup
 

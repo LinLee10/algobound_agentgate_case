@@ -4,7 +4,7 @@
 
 This page describes submission mechanics. It does not prescribe your planning documents. The evaluator observes three substantive decisions under the schedule in [README.md](README.md). A snapshot preserves the exact files under discussion. A signed receipt records the evaluator's acceptance of that checkpoint for this session and those files.
 
-The public helper can copy files and check local consistency. It cannot approve a checkpoint, issue the session input or determine the official outcome. The evaluator checks its own records and retained copies using tools outside your repository.
+The public helper copies selected files and records their hashes. The evaluator handles acceptance and session materials separately.
 
 ## Prepare before the clock starts
 
@@ -61,12 +61,6 @@ After discussing the current decision, the evaluator provides the entire contrac
 
 Freeze the final edited work after that interval using the same process and include the changed files and verification evidence. The evaluator's final receipt binds both the prechange snapshot and the accepted final snapshot. Retain the challenge as `checkpoint_bundle/challenges/adaptation.json` and receipt as `checkpoint_bundle/receipts/adaptation.json`.
 
-An optional local check is:
+Keep the issued checkpoint records with your submission. The evaluator grades the retained final snapshot, not later edits to your working tree.
 
-```bash
-python checkpoint.py preview --bundle checkpoint_bundle --session session_public.json
-```
-
-`LOCAL_CHECK_OK` means only that the supplied copies are locally consistent. The official check uses the evaluator's registered session, accepted records, session input and retained snapshots. A changed helper, descriptor or local success message cannot override it. The evaluator grades the retained final snapshot, not later edits to your working tree.
-
-Submit the complete bundle with your source, evidence, commit identifiers, time spent and AI contribution disclosure through the agreed private channel. After the attempt is submitted and closed, absent or invalid required records cause a completion failure. The evaluator separately assesses code correctness, the session report and the published rubric.
+Submit the complete bundle with your source, evidence, commit identifiers, time spent and AI contribution disclosure through the agreed private channel. After the attempt is submitted and closed, absent or invalid required records cause a completion failure. The evaluator separately assesses code correctness, the session report and the assessment criteria.
