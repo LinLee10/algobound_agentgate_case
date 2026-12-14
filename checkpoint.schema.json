@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentGate observed checkpoint wire objects",
+  "description": "Canonical UTF8 JSON uses sorted keys, no extra whitespace, and unescaped Unicode. Duplicate keys and nonfinite numbers are forbidden. Runtime validation also enforces sorted unique canonical relative POSIX file paths, case independent path uniqueness, regular files, full file inventory, byte hashes, timestamps, external authority, current session state and the issued release packet. Schema validity alone never establishes acceptance.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/manifest"
+    },
+    {
+      "$ref": "#/$defs/session"
+    },
+    {
+      "$ref": "#/$defs/challenge"
+    },
+    {
+      "$ref": "#/$defs/receipt"
+    }
+  ],
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "files"
+      ],
+      "properties": {
+        "schema": {
+          "const": "agentgate-snapshot-v1"
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256",
+              "size"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "size": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "assignment_id",
+        "session_id",
+        "candidate_id",
+        "assessment_version",
+        "assessment_commit",
+        "public_key",
+        "reviewer_id",
+        "created_at",
+        "expires_at"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "agentgate-observed-v3"
+        },
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "public_key": {
+          "type": "string",
+          "contentEncoding": "base64"
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expires_at": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "assignment_id",
+        "session_id",
+        "candidate_id",
+        "assessment_version",
+        "assessment_commit",
+        "stage",
+        "nonce",
+        "question",
+        "source_snapshot_sha256",
+        "previous_receipt_sha256",
+        "issued_at"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "agentgate-observed-v3"
+        },
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "stage": {
+          "enum": [
+            "plan",
+            "evidence",
+            "adaptation"
+          ]
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "previous_receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issued_at": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload",
+        "signature"
+      ],
+      "properties": {
+        "payload": {
+          "$ref": "#/$defs/payload"
+        },
+        "signature": {
+          "type": "string",
+          "contentEncoding": "base64"
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol",
+        "assignment_id",
+        "session_id",
+        "candidate_id",
+        "assessment_version",
+        "assessment_commit",
+        "stage",
+        "challenge_sha256",
+        "source_snapshot_sha256",
+        "snapshot_sha256",
+        "previous_receipt_sha256",
+        "reviewer_id",
+        "observed_at",
+        "observation"
+      ],
+      "properties": {
+        "protocol": {
+          "const": "agentgate-observed-v3"
+        },
+        "assignment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessment_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "stage": {
+          "enum": [
+            "plan",
+            "evidence",
+            "adaptation"
+          ]
+        },
+        "challenge_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "source_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "previous_receipt_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "observed_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observation": {
+          "$ref": "#/$defs/observation"
+        }
+      }
+    },
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "witnessed_human",
+        "question",
+        "prediction",
+        "decision_or_correction",
+        "outcome"
+      ],
+      "properties": {
+        "decision": {
+          "const": "accepted"
+        },
+        "witnessed_human": {
+          "const": true
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prediction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision_or_correction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 # Separate advanced exercise: Release with unresolved outcomes
 
-Spend 20 minutes implementing `assess_release(calibration, validation, thresholds, max_review_fraction=1.0)` in `release_solution.py`. Use cached scores independently of your main model. Preserve inputs, return a deterministic JSON compatible dictionary, and finish within five seconds of function execution, excluding setup as defined in DESIGN. No training, API, or new package is needed.
+After the evidence checkpoint, spend 20 minutes implementing `assess_release(calibration, validation, thresholds, max_review_fraction=1.0)` in `release_solution.py`. Use cached scores independently of your main model. Preserve inputs, return a deterministic JSON compatible dictionary, and finish within five seconds of function execution, excluding setup as defined in DESIGN. No training, API, or new package is needed.
+
+The evaluator supplies a fresh `session_release_case.json` after accepting the evidence checkpoint. It follows the contract below. Submit the actual result for that input as `session_release_report.json`. Public fixtures are practice examples and cannot replace the assigned session input. Input authenticity and report correctness are required independently of any local success message.
 
 Approve when `score >= threshold`. These are approval scores, not the main model's risk scores. Scores are ranking signals, not probabilities.
 
@@ -56,11 +58,12 @@ For integrity failure or no feasible calibration threshold, return a null thresh
 With fully observed outcomes and the default capacity limit, the original fields and decision must retain their original behavior. The original fixture remains available as `data/release_case.json`.
 
 ```bash
+python release_run.py --input session_release_case.json --output session_release_report.json
 python release_run.py --output reports/release.json
 python release_run.py --input data/release_case.json --output reports/release_legacy.json
 ```
 
-The default fixture is `data/release_case_v2.json`. The runner uses its `max_review_fraction` value, or 1.0 when absent. `--max-review-fraction` overrides that value. The starter returns a blocked placeholder; command success is not correctness.
+The default practice fixture is `data/release_case_v2.json`. The runner uses the input's `max_review_fraction` value, or 1.0 when absent. `--max-review-fraction` supports your separate experiments; do not override the assigned session input when producing the required session report. Preserve that input's exact bytes in both final checkpoint snapshots. The starter returns a blocked placeholder; command success is not correctness.
 
 ## Brief decision evidence
 

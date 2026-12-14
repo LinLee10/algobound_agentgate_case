@@ -2,7 +2,7 @@
 
 The inherited handoff reports AUC 1.0, 207 automatic approvals with zero unsafe approvals on 300 evaluation records, and passing setup checks. Operations wants more automation. The customer owner requires evidence that approvals remain useful and safe in both subscription segments. Decide what the inherited evidence supports.
 
-Inspect the implementation, [contract](DESIGN.md) and inherited material in `handoff/`. Preserve your initial plan and prospective decision record before substantive experiments. Then reproduce the headline:
+Inspect the implementation, [contract](DESIGN.md) and inherited material in `handoff/`. Preserve your initial plan and prospective decision record before substantive experiments. Complete the observed planning checkpoint before the main implementation period. Then reproduce the headline:
 
 ```bash
 python experiment.py --system baseline --output reports/inherited.json
@@ -34,4 +34,4 @@ python predict.py --system solution --artifact reports/solution.pkl --input data
 python -m unittest discover -s tests -v
 ```
 
-The prediction command removes targets. Add your own tests and helpers while preserving baseline, data, runners, scorer and supplied tests. Report suspected scaffold defects with a minimal example. No UI, network service or deployment is required. Stop after the main implementation budget and continue to the separate advanced exercise.
+The prediction command removes targets. Add your own tests and helpers while preserving baseline, data, runners, scorer and supplied tests. Report suspected scaffold defects with a minimal example. No UI, network service or deployment is required. Stop after the main implementation budget and freeze your source and evidence for the second checkpoint. After acceptance, use the newly issued session input for the separate advanced exercise.
