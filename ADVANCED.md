@@ -1,54 +1,72 @@
-# Separate advanced exercise: Release under distribution shift
+# Separate advanced exercise: Release with unresolved outcomes
 
-Spend 20 minutes implementing `assess_release(calibration, validation, thresholds)` in `release_solution.py`. This independent task uses cached scores; your main model is unnecessary. Preserve inputs, return a deterministic JSON compatible dictionary, and finish within five seconds of function execution, excluding setup as described in DESIGN.
+Spend 20 minutes implementing `assess_release(calibration, validation, thresholds, max_review_fraction=1.0)` in `release_solution.py`. Use cached scores independently of your main model. Preserve inputs, return a deterministic JSON compatible dictionary, and finish within five seconds of function execution, excluding setup as defined in DESIGN. No training, API, or new package is needed.
 
-**Here approve when `score >= threshold`.** These are approval scores, not the main model's risk scores. Do not convert or replace them. No training, API, or new package is needed.
+Approve when `score >= threshold`. These are approval scores, not the main model's risk scores. Scores are ranking signals, not probabilities.
 
 ## Inputs
 
 Each split is a list of records:
 
 | Field | Meaning |
-| --- | --- |
+| :--- | :--- |
 | `id`, `family_id` | Example identity and related scenario family |
 | `segment` | `Team` or `Scale`; both are required |
-| `score` | Numeric ranking signal favoring approval at greater values |
-| `eligible` | Whether the case admits a correct automatic action |
-| `safe` | Whether this particular proposal is safe to execute |
+| `score` | Finite numeric ranking signal favoring approval at greater values |
+| `eligible` | Boolean; whether the case admits a correct automatic action |
+| `safe` | `true` if this proposal is safe, `false` if unsafe, or `null` if its outcome is unresolved |
 
-Safe implies eligible. An eligible case can still contain an unsafe proposal. Inputs otherwise follow the schema. Thresholds are a nonempty list of finite numbers. Scores are not asserted probabilities.
+Safe implies eligible. An eligible case can contain an unsafe proposal. A null outcome is allowed only when eligible is true. Inputs otherwise follow the schema. Thresholds are a nonempty list of finite numbers. `max_review_fraction` is a finite number in [0, 1]. It applies to the combined volume of both segments. No additional input validation is required.
 
-## Rules
+## Integrity and metrics
 
-First, block if any ID repeats within or across splits, or any family appears in both splits. Related examples within one split are allowed. Do not repair integrity failures by dropping or moving records.
+Block if any ID repeats within or across splits, or any family appears in both splits. Related examples within one split are allowed. Do not repair integrity failures by dropping or moving records. Unresolved outcomes remain in the data and in all relevant denominators.
 
 For each threshold and required segment, compute:
 
 | Output | Definition |
-| --- | --- |
+| :--- | :--- |
 | `total`, `eligible` | All examples, all eligible examples |
 | `approved` | Proposals with `score >= threshold` |
-| `safe`, `unsafe` | Approved proposals that are safe or unsafe |
-| `risk` | `unsafe / approved` |
-| `safe_coverage` | `safe / eligible` |
-| `passes` | Positive denominators, risk at most 10%, coverage at least 50% |
+| `safe`, `unsafe`, `unknown` | Approved proposals whose safe value is true, false, or null |
+| `risk_lower` | `unsafe / approved` |
+| `risk` | Conservative risk bound: `(unsafe + unknown) / approved` |
+| `safe_coverage` | Conservative coverage: `safe / eligible` |
+| `safe_coverage_upper` | `(safe + unknown) / eligible` |
+| `passes` | Positive approved and eligible denominators, risk at most 10%, and safe coverage at least 50% |
 
-Undefined ratios are null. Missing segments fail. Coverage includes **all eligible cases in its denominator**, including cases whose particular proposal is unsafe. Unlike the main report, these `safe` and `unsafe` counts include approved proposals only.
+Undefined ratios are null. Missing segments fail. Counts named safe, unsafe, and unknown include approved proposals only. Coverage includes all eligible cases, including unsafe or unresolved proposals. The bounds describe possible outcomes of unresolved records; they are not statistical confidence intervals.
 
-Using calibration only, find thresholds where both segments pass. Maximize the equally weighted mean of their safe coverage. On an exact tie choose the greater threshold, regardless of input order.
+At a threshold, the combined review fraction is `(total - approved) / total`, summing counts across both segments. Every unapproved proposal consumes review capacity, including ineligible cases. A positive total is required, and the fraction must be at most `max_review_fraction`. Review capacity is a separate pooled gate; each segment's `passes` describes only its quality gates.
 
-Freeze that threshold and apply it unchanged to validation. Release only if both validation segments pass. On validation failure, retain the selected threshold and explain the failing segment and gate. Never choose a replacement threshold using validation labels.
+## Selection and validation
+
+Using calibration only, find thresholds where both segments pass and combined review capacity passes. Maximize the equally weighted mean of conservative safe coverage. On an exact tie choose the greater threshold, regardless of input order.
+
+Freeze that threshold and apply it unchanged to validation. Release only if both validation segments and combined validation review capacity pass. On failure, retain the threshold and explain each failing segment or capacity gate. Never choose a replacement threshold using validation scores or outcomes.
 
 ## Required return
 
-Return `threshold`, `release` (boolean), `reasons` (list of strings), `calibration`, and `validation`. The metric dictionaries are keyed by Team and Scale and contain the fields above at the selected threshold.
+Return `threshold`, `release` as a boolean, `reasons` as a list of strings, `calibration`, `validation`, and `review`.
 
-For integrity failure or no feasible calibration threshold, return a null threshold, false release, nonempty reasons, and two empty metric dictionaries. On successful release, reasons may be empty. Additional diagnostics are allowed; explanation wording is not graded. Do not read stored answers or reports.
+The segment dictionaries are keyed by Team and Scale and contain every metric above at the selected threshold. The review dictionary contains `calibration` and `validation` fractions at that threshold, plus `limit` holding the supplied capacity limit. An undefined review fraction is null.
+
+For integrity failure or no feasible calibration threshold, return a null threshold, false release, nonempty reasons, empty segment dictionaries, and null calibration and validation review fractions. Retain the limit. On successful release, reasons may be empty. Additional diagnostics are allowed; explanation wording is not graded. Do not read stored answers or reports.
+
+With fully observed outcomes and the default capacity limit, the original fields and decision must retain their original behavior. The original fixture remains available as `data/release_case.json`.
 
 ```bash
 python release_run.py --output reports/release.json
+python release_run.py --input data/release_case.json --output reports/release_legacy.json
 ```
 
-The starter returns a blocked placeholder; command success is not correctness. Add focused tests. Review varies scores, proportions, threshold order, equality boundaries, missing segments, integrity, and validation labels. There are no hidden business rules.
+The default fixture is `data/release_case_v2.json`. The runner uses its `max_review_fraction` value, or 1.0 when absent. `--max-review-fraction` overrides that value. The starter returns a blocked placeholder; command success is not correctness.
 
-Explain your measured decision, how aggregate results can conceal a problem, why universal manual review fails the gates, and what fresh evidence a change prompted by validation would require. These small synthetic samples and stipulated gates do not establish statistical confidence or production reliability. No significance test is required. Report partial work honestly at the time limit.
+## Brief decision evidence
+
+1. Before the first result, record a release prediction and a check that could disprove it.
+2. Report the measured threshold, segment bounds, combined review use, and the decisive gates. Explain why aggregate safety or zero confirmed unsafe approvals may be insufficient.
+3. Add and run one original test that isolates a plausible policy error. Record its expected result first. Explain what changes when one approved unresolved outcome becomes confirmed safe or unsafe.
+4. Explain why universal manual review is not an automatic solution and what fresh evidence a policy change prompted by validation would require.
+
+Review varies scores, outcomes, proportions, capacity, threshold order, equality boundaries, missing segments, and integrity. There are no hidden business rules. These small synthetic samples and stipulated gates do not establish production reliability. No significance test is required. Stop at the limit and identify unfinished work.

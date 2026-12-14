@@ -2,7 +2,10 @@
 
 
 def assess_release(
-    calibration: list[dict], validation: list[dict], thresholds: list[float]
+    calibration: list[dict],
+    validation: list[dict],
+    thresholds: list[float],
+    max_review_fraction: float = 1.0,
 ) -> dict:
     """Select on calibration, then assess validation with the frozen threshold.
 
@@ -15,4 +18,9 @@ def assess_release(
         "reasons": ["The advanced exercise has not been implemented."],
         "calibration": {},
         "validation": {},
+        "review": {
+            "calibration": None,
+            "validation": None,
+            "limit": max_review_fraction,
+        },
     }

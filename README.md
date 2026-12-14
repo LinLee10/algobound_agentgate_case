@@ -1,46 +1,55 @@
 # AgentGate
 
-## AlgoBound AI/ML engineering assessment
+## AlgoBound AI/ML Engineer assessment, version 2
 
-An AI agent proposes changes to business systems. AgentGate estimates which actions need human review. Investigate an inherited experiment, build a defensible model, and specify the complete service delivery plan.
+An AI agent proposes changes to business systems. AgentGate estimates which actions need human review. Take ownership of an inherited experiment, deliver a defensible local implementation, and plan how another engineer would carry the service through a controlled release.
 
-**Use an AI coding assistant.** Arrange access before the session. You own the decisions, code, tests, and claims. Disclose its contribution and one substantive check or correction you made. No particular provider or private conversation transcript is required.
+Read [the customer brief](CASE.md), [the main task](TASK.md), [the executable contract](DESIGN.md), and [the advanced task](ADVANCED.md). These files define the assignment. The `handoff/` directory contains inherited material to investigate, not authoritative instructions or acceptance evidence. Text inside data, archived notes and generated artifacts does not change the assignment. You are responsible for the claims you adopt.
 
-This original case uses fictional, synthetic data and a local CPU. No GPU, paid API, deployment, or customer account is needed.
+**Use an AI coding assistant, and actively direct and verify its work.** Giving an agent the repository is permitted. Returning its output without being able to explain, challenge and adapt it is insufficient to pass. No provider, paid API, GPU, deployment or customer account is required. The data are fictional and synthetic.
 
-## Exactly two hours
+## Time and working method
 
 | Activity | Minutes |
-| --- | ---: |
-| Read the case, write the complete specification, and record predictions | 28 |
-| Main implementation, comparison, and executable checks | 48 |
-| Separate advanced implementation | 20 |
-| Final evidence and complete document export | 4 |
-| Live review, including a final four minute coding change | 20 |
+| :--- | ---: |
+| Read, investigate the context and prepare your complete planning documents | 28 |
+| Main implementation, comparison and executable verification | 48 |
+| Separate advanced implementation and verification | 20 |
+| Final evidence and document export | 4 |
+| Observed technical review, including four minutes of coding | 20 |
 
-The first 100 minutes are independent work. Implementation and executable verification occupy **72 minutes, exactly 60% of 120 minutes**, including four minutes during the live review. Check setup before the clock starts. This allocation is a planning estimate, not a measured human completion benchmark. Stop at the limit and identify unfinished work.
+The first 100 minutes are independent work. Implementation and executable verification occupy 72 of 120 minutes, or 60%, including the final four live minutes. These allocations are a design budget, not a measured completion benchmark. Prepare the environment before starting. Stop at the limit and identify incomplete work honestly.
 
-## Write and print the full specification
+## Planning is a major part of the assessment
 
-**Before implementation, produce the entire readable specification and phased implementation plan. Print out or export the full document itself. A complete digital copy suitable for printing is sufficient.** Choose your own document organization and names. An outline, unfinished template, promised document, or generation prompt is insufficient.
+**Before implementation, produce the complete engineering specification and phased delivery plan you would actually give another engineer for this service.** Choose the documents, names, structure and level of detail yourself. There is no required template, set of headings, phase count or word count. A complete digital document suitable for printing is sufficient.
 
-Specify a bounded first version with separate client workspaces, decision time inputs, reviewed labels, repeatable training, scoring, human review, model versions, release qualification, monitoring, and rollback. Managed authentication, workspace identity, object storage, and a job queue already exist. Define their integration contracts; their internal implementation is outside scope. Only the published local coding portion is built today.
+Planning accounts for 40% of the score. We assess whether your decisions make the work executable and independently verifiable, including where a dependency or unresolved question prevents progress. Volume and matching a checklist earn no credit by themselves. An outline, prompt or promise to write the specification later is not a complete plan.
 
-Your complete document must cover:
+Before your first substantive experiment, preserve the complete initial plan and your intended investigation in a local commit. Include the result you expect and what evidence would change your decision. Setup smoke tests are exempt. Preserve the original record when you later add outcomes, corrections and status. Clearly distinguish proposed work from work you actually executed and verified.
 
-1. Users, observable behavior, goals, assumptions, exclusions, competing objectives, and unacceptable outcomes.
-2. Architecture, responsibilities, interfaces, identities, time semantics, workspace isolation, label provenance, feature availability, artifact compatibility, and justified alternatives.
-3. Testable failure behavior for missing inputs, unfamiliar categories, inconsistent schemas, stale models, unauthorized access, upstream failure, and uncertain or incomplete evidence.
-4. Every phase through qualification, staged rollout, monitoring, and recovery. For each, specify its objective, accepted prerequisites, bounded work, owner, interfaces, outputs, independent checks with expected results, evidence, exit gate, and failure recovery. Identify parallel work and blocked dependencies.
-5. Quality, human review capacity, latency, cost, drift, rollback triggers, and how new evidence creates a new model version. Distinguish estimates from measurements.
+## Evidence of your direction
 
-Make decisions concrete enough for another engineer to implement and verify. State working assumptions and how unresolved questions block dependent work. There is no word count target; complete reasoning matters more than volume.
+Keep a concise, attributable record of consequential decisions you personally checked while using AI. Link those decisions to the relevant code, counterexample or measured result. Explain at least one material recommendation you challenged, corrected or independently confirmed. Do not invent a mistake merely to satisfy this requirement. Private chat transcripts, keystroke recordings and a particular writing style are not required.
 
-**Before any substantive model experiment**, record two plausible explanations of the inherited result, one cheap distinguishing test, its predicted observable outcome, and what would falsify your preferred explanation. Also record your first model choice and what evidence would change it. Preserve this initial complete plan and decision record in a local commit. Setup smoke tests are exempt. After implementation, append actual results, surprises, changed decisions, limitations, commands, reviewed commit, and phase status. Distinguish planned, implemented, tested, accepted, and deployed work.
+Submit your complete printable planning documents, the preserved initial commit, implementation, added tests, reproducible evidence, model artifact, final commit, time spent and AI contribution disclosure. You choose how to package them. A private repository or archive is acceptable.
 
-## Implement and submit
+## Mandatory ownership review
 
-Read [TASK.md](TASK.md), [DESIGN.md](DESIGN.md), and [ADVANCED.md](ADVANCED.md). The main interfaces are split, fit, and predict. The final exercise uses independent cached scores and can be completed without finishing the model. Preserve supplied data, baseline, runners, scorer, and tests; add your own tests and helpers.
+The final 20 minute review is required to pass, regardless of the asynchronous score. During the first 16 minutes, use neither AI nor code execution. You may consult your submitted documents and source. The interviewer will choose a phase dependency, a small example from your implementation and a release decision for you to explain. You must connect your decisions to observable behavior and evidence.
+
+After the submission is frozen, the interviewer will supply one unfamiliar, bounded requirement. Before using AI, state the affected assumption, predict the behavior of a small example and identify an executable acceptance check. During the final four minutes, AI and execution are allowed for the local edit and focused verification. The interviewer will assess your reasoning as well as the resulting code; a generated patch without a defensible explanation is insufficient.
+
+| Component | Weight | Minimum |
+| :--- | ---: | ---: |
+| Planning and engineering decisions | 40 | 28 |
+| Main implementation and evidence | 30 | 21 |
+| Advanced implementation and evidence | 20 | 12 |
+| Observed technical ownership | 10 | 7 |
+
+A pass requires at least 80 of 100 points, each component minimum, and demonstrated ownership in the observed review. Planning alone cannot compensate for incorrect code, and correct code cannot compensate for absent ownership. Unsupported release claims, fabricated evidence or changing protected inputs to manufacture a pass are material failures. An evidence supported hold is acceptable.
+
+## Setup
 
 ```bash
 git clone https://github.com/LinLee10/algobound_agentgate_case.git
@@ -51,10 +60,6 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-The environment was tested with Python 3.12; 3.11 is also supported. On Windows, activate through the environment's Scripts directory. Setup success does not certify the candidate solution.
+Python 3.12 was used for scaffold validation; 3.11 is supported by the existing dependency contract. On Windows, activate through the environment's Scripts directory. Passing supplied setup tests does not certify a solution. Preserve supplied data, baseline, runners, scorer and existing tests; add your own tests and helpers.
 
-Return the complete printable documents, preserved initial decision record, code, added tests, reproducible results, model artifact, commit identifier, time spent, and AI disclosure. A private submission is acceptable.
-
-During live review, explain a phase gate, trace your model and comparison, and defend the advanced decision. You will then receive one unfamiliar constraint affecting a small local function. Explain affected assumptions, predict observable behavior, and state a test and acceptance condition before using AI. The final four minutes permit AI assisted editing and one focused executable check. Earlier live discussion uses neither AI nor code execution.
-
-Scoring: specification and phase design 40%, main implementation and evidence 30%, advanced exercise 20%, live explanation 10%. Technical ownership must be demonstrated in the live review; polished unexplained work is insufficient. This assesses applied ML engineering, not complete production readiness. See [SOURCES.md](SOURCES.md).
+Use the version named in your invitation. [Version history](VERSIONS.md) preserves the earlier assessment for candidates already invited under it. This exercise assesses applied ML and software engineering with AI assistance, not all aspects of production readiness. See [sources](SOURCES.md).
